@@ -1,5 +1,7 @@
 # MCP4Rhino
 
+[![Featured in Awesome AECO](https://raw.githubusercontent.com/awesome-aeco/Awesome-AECO/main/badges/featured-in-awesome-aeco.svg)](https://github.com/awesome-aeco/Awesome-AECO)
+
 ## Design and build 3D models in Rhino using AI
 
 MCP4Rhino connects [Rhino 8](https://www.rhino3d.com/) to AI assistants such as Claude and Cursor. Describe what you want to create, modify, or inspect, and your AI assistant can work directly in Rhino.
