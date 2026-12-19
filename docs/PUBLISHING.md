@@ -28,7 +28,7 @@ Build runs for pull requests and pushes to `main`, `release/0.6.0-alpha`, `relea
 3. Pack a universal Rhino 8 package on Linux, excluding RhinoCommon, Grasshopper and GH_IO SDK DLLs.
 4. Upload `yak-packages` for 14 days, containing `MCP4Rhino-<version>.yak`, `MCP4Rhino-<version>-skills.zip`, `grasshopper-smoke.py`, and `grasshopper-compatibility-smoke.py`.
 
-Keep manifest, all five application project versions, and MCP server version synchronized. Assembly/file versions stay numeric (`0.7.3.0` for stable 0.7.3); informational versions match the package version (with optional Git metadata).
+Keep manifest, all six application project versions, and MCP server version synchronized. Assembly/file versions stay numeric (`0.7.3.0` for stable 0.7.3); informational versions match the package version (with optional Git metadata).
 
 Local checks:
 

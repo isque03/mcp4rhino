@@ -7,6 +7,16 @@ Package version lives in [manifest.yml](manifest.yml).
 
 ## [Unreleased]
 
+## [0.7.6] — 2026-12-19
+
+### Added
+
+- Packaged `MCP4Rhino.Gha.gha` so Grasshopper loads an MCP4Rhino library and Yak catalogs can classify the package as a Grasshopper plugin. MCP Grasshopper tools still run through the existing Rhino host adapter.
+
+### Changed
+
+- Synchronized package, MCP and informational versions to `0.7.6`, with assembly/file versions `0.7.6.0`. Grasshopper recipe resource URIs use the new version.
+
 ## [0.7.5] — 2026-11-20
 
 Stable release. It includes the `send_feedback` tool from 0.7.5-alpha and 0.7.5-alpha.1 (see below) and the `gh_inspect_document` fix.

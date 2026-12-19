@@ -203,6 +203,7 @@ class PackageTests(unittest.TestCase):
 
     def test_reject_missing_adapter_or_help_reference(self):
         for name in ('net8.0/MCP4Rhino.Grasshopper.dll',
+                     'net8.0/MCP4Rhino.Gha.gha',
                      'skills/grasshopper-parametric-design/references/workflow.md'):
             data = self.files.pop(name)
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'missing'):
