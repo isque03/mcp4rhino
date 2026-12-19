@@ -18,7 +18,7 @@ Use **Build** → exact CI artifact → manual **Publish**. Read [docs/PUBLISHIN
 - `0.7.2-alpha` and numbered successors publish from `release/0.7.2-alpha`. The user confirmed separate-machine testing and authorized stable `0.7.3`; the tested OS/Rhino build were not supplied, so leave other native scenarios unverified.
 - `0.7.5-alpha` and numbered successors publish from `release/0.7.5-alpha`. Stable `0.7.5` promotion waits for explicit user confirmation after testing; do not merge the alpha into `main` to publish it.
 - Tag is `v` + manifest version and must be annotated, point to the exact successful push Build SHA, and be reachable from the allowed source branch. Never move/reuse a published tag.
-- Manifest, five application project versions, and MCP-reported version must agree. Assembly/file versions are numeric; informational versions preserve the prerelease suffix.
+- Manifest, six application project versions, and MCP-reported version must agree. Assembly/file versions are numeric; informational versions preserve the prerelease suffix.
 - Publish only the available `yak-packages` artifact from a successful push Build on the exact SHA and source branch. A PR merge build, another SHA, expired artifact, or local rebuild is not a substitute.
 - Never rebuild or run `yak push` locally during publication. Publishing secrets exist only in GitHub Environment **production** as **YAK_TOKEN**. Never print, paste, or commit tokens.
 - Keep package/plugin identity and endpoint unchanged: **MCP4Rhino**, **4010**.

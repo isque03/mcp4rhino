@@ -26,6 +26,7 @@ New-Item -ItemType Directory -Force -Path "$stage\net8.0" | Out-Null
 $hostOut = Join-Path $Root "src\MCP4Rhino\bin\Release\net8.0"
 $toolsOut = Join-Path $Root "src\MCP4Rhino.Tools\bin\Release\net8.0"
 $ghOut = Join-Path $Root "src\MCP4Rhino.Grasshopper\bin\Release\net8.0"
+$ghaOut = Join-Path $Root "src\MCP4Rhino.Gha\bin\Release\net8.0"
 
 $required = @(
     (Join-Path $hostOut "MCP4Rhino.rhp"),
@@ -34,6 +35,7 @@ $required = @(
     (Join-Path $hostOut "MCP4Rhino.rui"),
     (Join-Path $toolsOut "MCP4Rhino.Tools.dll")
     (Join-Path $ghOut "MCP4Rhino.Grasshopper.dll")
+    (Join-Path $ghaOut "MCP4Rhino.Gha.gha")
 )
 foreach ($path in $required) {
     if (-not (Test-Path $path)) { throw "Required build output missing: $path" }
@@ -45,6 +47,7 @@ Copy-Item (Join-Path $hostOut "MCP4Rhino.Logic.dll") "$stage\net8.0\"
 Copy-Item (Join-Path $hostOut "MCP4Rhino.rui") "$stage\net8.0\"
 Copy-Item (Join-Path $toolsOut "MCP4Rhino.Tools.dll") "$stage\net8.0\"
 Copy-Item (Join-Path $ghOut "MCP4Rhino.Grasshopper.dll") "$stage\net8.0\"
+Copy-Item (Join-Path $ghaOut "MCP4Rhino.Gha.gha") "$stage\net8.0\"
 Copy-Item (Join-Path $Root "skills") (Join-Path $stage "skills") -Recurse
 
 $skip = @("RhinoCommon.dll", "Rhino.UI.dll", "Eto.dll", "Grasshopper.dll", "GH_IO.dll", "MCP4Rhino.rhp")
@@ -101,7 +104,8 @@ try {
             "net8.0/MCP4Rhino.Logic.dll", "net8.0/MCP4Rhino.rhp",
             "net8.0/MCP4Rhino.Tools.dll", "net8.0/MCP4Rhino.Contracts.dll",
             "net8.0/MCP4Rhino.rui"
-            "net8.0/MCP4Rhino.Grasshopper.dll", "skills/grasshopper-parametric-design/SKILL.md"
+            "net8.0/MCP4Rhino.Grasshopper.dll", "net8.0/MCP4Rhino.Gha.gha",
+            "skills/grasshopper-parametric-design/SKILL.md"
         )) {
         if ($need -notin $names) { throw "Archive missing $need : $dest" }
     }

@@ -16,6 +16,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{1C1DFA4B-C58
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MCP4Rhino.Grasshopper", "src\MCP4Rhino.Grasshopper\MCP4Rhino.Grasshopper.csproj", "{80AB8114-DF8F-4FBE-A0DD-E84F0383F295}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MCP4Rhino.Gha", "src\MCP4Rhino.Gha\MCP4Rhino.Gha.csproj", "{9B4E2C71-6A18-4F0D-8C53-1E7A9D4B2F60}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -46,8 +48,13 @@ Global
 		{80AB8114-DF8F-4FBE-A0DD-E84F0383F295}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{80AB8114-DF8F-4FBE-A0DD-E84F0383F295}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{80AB8114-DF8F-4FBE-A0DD-E84F0383F295}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9B4E2C71-6A18-4F0D-8C53-1E7A9D4B2F60}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B4E2C71-6A18-4F0D-8C53-1E7A9D4B2F60}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B4E2C71-6A18-4F0D-8C53-1E7A9D4B2F60}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B4E2C71-6A18-4F0D-8C53-1E7A9D4B2F60}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{80AB8114-DF8F-4FBE-A0DD-E84F0383F295} = {1C1DFA4B-C587-4150-9BDB-21C6592DDE27}
+		{9B4E2C71-6A18-4F0D-8C53-1E7A9D4B2F60} = {1C1DFA4B-C587-4150-9BDB-21C6592DDE27}
 	EndGlobalSection
 EndGlobal

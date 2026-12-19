@@ -4,6 +4,8 @@
 
 MCP4Rhino exposes native, editable Grasshopper 1 definitions in Rhino 8 on Windows and macOS. The runtime initializes lazily when discovery or document tools are used. `gh_help` works without loading Grasshopper, and ordinary Rhino tools do not depend on it.
 
+The Yak package includes `MCP4Rhino.Gha.gha` in `net8.0/`. Grasshopper loads that library when the editor opens. It identifies MCP4Rhino to Grasshopper and does not add canvas components. MCP Grasshopper tools still use the host-loaded `MCP4Rhino.Grasshopper.dll` adapter.
+
 Ask an assistant: “Create an editable Grasshopper facade study. Make width, height, count and depth adjustable. Show the preview before baking.”
 
 ## Learn the workflow
@@ -66,7 +68,7 @@ Baking creates new Rhino objects, tags them with session/result/source provenanc
 
 ## Architecture and development
 
-The host owns one lazy `IGrasshopperRuntime`. Its adapter assembly stays outside the collectible Tools context. Contracts cross that boundary without SDK types. Pure schema/tree/graph/receipt/job logic lives in Logic and is covered by the existing 80% gate. The adapter owns SDK document access, subscriptions, serialization and UI execution. Updating the host, contracts or persistent runtime requires a full install and Rhino restart; tool-facade hot reload preserves sessions.
+The host owns one lazy `IGrasshopperRuntime`. Its adapter assembly stays outside the collectible Tools context. The packaged `.gha` is a separate Grasshopper library and is not the MCP runtime adapter. Contracts cross that boundary without SDK types. Pure schema/tree/graph/receipt/job logic lives in Logic and is covered by the existing 80% gate. The adapter owns SDK document access, subscriptions, serialization and UI execution. Updating the host, contracts or persistent runtime requires a full install and Rhino restart; tool-facade hot reload preserves sessions.
 
 The SDK download is pinned to Grasshopper 8.21.25188.17001. Explicit compile references avoid the SDK NuGet package's WindowsDesktop framework dependency on macOS. Rhino supplies runtime assemblies; packaging rejects bundled RhinoCommon, Grasshopper or GH_IO DLLs.
 

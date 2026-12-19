@@ -19,10 +19,11 @@ GUIDANCE_ALPHA_BRANCH = 'release/0.6.5-alpha'
 EXTENSIBILITY_ALPHA_BRANCH = 'release/0.7.2-alpha'
 FEEDBACK_ALPHA_BRANCH = 'release/0.7.5-alpha'
 PROJECTS = ('MCP4Rhino', 'MCP4Rhino.Contracts', 'MCP4Rhino.Logic',
-            'MCP4Rhino.Tools', 'MCP4Rhino.Grasshopper')
+            'MCP4Rhino.Tools', 'MCP4Rhino.Grasshopper', 'MCP4Rhino.Gha')
 REQUIRED_FILES = ('icon.png', 'manifest.yml', 'net8.0/MCP4Rhino.rhp',
                   'net8.0/MCP4Rhino.Contracts.dll', 'net8.0/MCP4Rhino.Logic.dll',
                   'net8.0/MCP4Rhino.Tools.dll', 'net8.0/MCP4Rhino.Grasshopper.dll',
+                  'net8.0/MCP4Rhino.Gha.gha',
                   'net8.0/MCP4Rhino.rui', 'skills/grasshopper-parametric-design/SKILL.md')
 SDK_FILES = {'rhinocommon.dll', 'grasshopper.dll', 'gh_io.dll'}
 
