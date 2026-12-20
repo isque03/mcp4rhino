@@ -7,6 +7,10 @@ Package version lives in [manifest.yml](manifest.yml).
 
 ## [Unreleased]
 
+### Fixed
+
+- Exact Grasshopper mutation retries now return the original receipt while a solve is queued or running, matching `gh_solve`. `gh_status.busy` clears when the last job reaches a terminal state.
+
 ## [0.7.6] — 2026-12-19
 
 ### Added
