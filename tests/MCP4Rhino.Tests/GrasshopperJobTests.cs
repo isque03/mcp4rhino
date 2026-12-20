@@ -21,6 +21,19 @@ public class GrasshopperJobTests
     }
 
     [Fact]
+    public void BusyClearsWhenTheLastJobReachesATerminalState()
+    {
+        var ui = new Queue<Action>(); using var jobs = new SolveQueue(ui.Enqueue);
+        var job = jobs.Enqueue("s", _ => "done");
+        Assert.True(jobs.Busy);
+        ui.Dequeue()();
+        Assert.Equal("completed", jobs.Get(job.JobId).State);
+        Assert.False(jobs.Busy);
+        ui.Dequeue()();
+        Assert.False(jobs.Busy);
+    }
+
+    [Fact]
     public void QueuedCancellationSkipsExecutionAndRunningCancellationRetainsSlot()
     {
         var ui = new Queue<Action>(); using var jobs = new SolveQueue(ui.Enqueue);

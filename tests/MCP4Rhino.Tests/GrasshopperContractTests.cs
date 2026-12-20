@@ -69,8 +69,12 @@ public class GrasshopperContractTests
         var args = Args("""{"request_id":"bake-1","gh_session":"s","expected_revision":1}""");
         Assert.Equal("receipt", ledger.Execute("bake", args, () => { calls++; return "receipt"; }));
         Assert.Equal("receipt", ledger.Execute("bake", (JsonObject)args.DeepClone(), () => throw new Exception()));
+        Assert.True(ledger.TryReplay("bake", (JsonObject)args.DeepClone(), out var replay));
+        Assert.Equal("receipt", replay);
+        Assert.False(ledger.TryReplay("bake", new JsonObject { ["request_id"] = "missing" }, out _));
         Assert.Equal(1, calls);
         args["expected_revision"] = 2;
+        Assert.Equal("request_conflict", Assert.Throws<GhException>(() => ledger.TryReplay("bake", args, out _)).Code);
         Assert.Equal("request_conflict", Assert.Throws<GhException>(() => ledger.Execute("bake", args, () => "wrong")).Code);
         Assert.Equal("other-tool", ledger.Execute("save", args, () => "other-tool"));
     }

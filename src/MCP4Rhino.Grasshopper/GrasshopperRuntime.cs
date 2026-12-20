@@ -60,6 +60,14 @@ public sealed class GrasshopperRuntime : IGrasshopperRuntime
             lock (_requestGate) return _requests.Execute(tool, arguments, () =>
                 Json(Enqueue(Session(arguments), arguments)));
         }
+        if (IsMutation(tool))
+        {
+            lock (_requestGate)
+            {
+                if (_requests.TryReplay(tool, arguments, out var receipt))
+                    return receipt;
+            }
+        }
         if (_jobs.Busy) throw new GhException("busy", "A solve is queued or running. Poll gh_get_job before accessing the canvas.");
         return (string)_dispatcher.Invoke(() =>
         {

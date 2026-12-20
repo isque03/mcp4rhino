@@ -7,6 +7,16 @@ Package version lives in [manifest.yml](manifest.yml).
 
 ## [Unreleased]
 
+## [0.7.7] — 2026-12-20
+
+### Fixed
+
+- Exact Grasshopper mutation retries now return the original receipt while a solve is queued or running, matching `gh_solve`. `gh_status.busy` clears when the last job reaches a terminal state.
+
+### Changed
+
+- Synchronized package, MCP and informational versions to `0.7.7`, with assembly/file versions `0.7.7.0`. Grasshopper recipe resource URIs use the new version.
+
 ## [0.7.6] — 2026-12-19
 
 ### Added

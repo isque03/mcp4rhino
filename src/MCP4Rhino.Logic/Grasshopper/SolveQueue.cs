@@ -40,7 +40,14 @@ public sealed class SolveQueue(Action<Action> post) : IDisposable
     private bool _scheduled;
     private bool _disposed;
 
-    public bool Busy { get { lock (_gate) return _scheduled; } }
+    public bool Busy
+    {
+        get
+        {
+            lock (_gate)
+                return _pending.Count > 0 || _jobs.Values.Any(job => job.State is "queued" or "running");
+        }
+    }
 
     public JobStatus Enqueue(string sessionId, Func<SolveContext, object> work, int timeoutSeconds = 60)
     {
