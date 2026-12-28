@@ -6,6 +6,8 @@
 
 MCP4Rhino connects [Rhino 8](https://www.rhino3d.com/) to AI assistants such as Claude and Cursor. Describe what you want to create, modify, or inspect, and your AI assistant can work directly in Rhino.
 
+MCP4Rhino is made by [Agent Toolkit](https://www.agenttoolkit.ai/), which also makes [Plinth CAD](https://www.plinthcad.com/), parametric 3D CAD in the browser.
+
 ![MCP4Rhino drawing an office park in Rhino](docs/media/mcp4rhino-office-park.gif)
 
 A short time-lapse of MCP-driven construction in Rhino. [Watch the MP4](docs/media/mcp4rhino-office-park.mp4)
